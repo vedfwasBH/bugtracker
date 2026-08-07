@@ -112,6 +112,17 @@
             margin-bottom: 0.3rem;
         }
 
+        /* ===== IMAGES (FIX для скриншотов) ===== */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            border: 1px solid #1f1f1f;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
         /* ===== CODE & PRE ===== */
         code {
             background: #1a1a1a;
@@ -162,7 +173,7 @@
             color: #c8c8c8;
         }
 
-        /* ===== BUTTON GRID (как в оригинале) ===== */
+        /* ===== BUTTON GRID ===== */
         .buttons-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
