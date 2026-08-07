@@ -3,7 +3,11 @@ title: "Главная страница"
 layout: default
 ---
 
-## Ссылки
+# Ссылки
+
+<div style="margin-top: 1rem;">
+    <h2>Багтрекер</h2>
+</div>
 
 <div class="buttons-grid">
     <a href="{{ '/bugtracker' | relative_url }}" class="button-card">
@@ -12,7 +16,7 @@ layout: default
 </div>
 
 <div style="margin-top: 1rem;">
-    <h1>Гайд по выявлению ботов от КА (нет)</h1>
+    <h2>Гайд по выявлению ботов от КА (нет)</h2>
 </div>
 
 <div class="buttons-grid">
