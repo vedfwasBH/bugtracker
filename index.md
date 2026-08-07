@@ -9,8 +9,13 @@ layout: default
     <a href="{{ '/bugtracker' | relative_url }}" class="button-card">
         <h3>Баг-трекер</h3>
     </a>
-    <br></br>
+</div>
+
+<div style="margin-top: 1rem;">
     <h1>Гайд по выявлению ботов от КА (нет)</h1>
+</div>
+
+<div class="buttons-grid">
     <a href="{{ '/1' | relative_url }}" class="button-card">
         <h3>Пост 1</h3>
     </a>
