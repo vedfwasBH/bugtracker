@@ -1,9 +1,12 @@
 title: "Nobody"
 description: "Nobody"
-baseurl: "" 
-url: "https://vedfwasbh.github.io/" 
+baseurl: "/bugtracker" 
+url: "https://vedfwasbh.github.io" 
 
-theme: jekyll-theme-cayman 
+theme: jekyll-remote-theme 
+
+minima:
+  skin: dark
 
 plugins:
   - jekyll-relative-links
@@ -31,34 +34,34 @@ navigation:
     url: "/"
   - title: "Баг-трекер"
     url: "/bugtracker"
-  - title: "Глава 1"
+  - title: "Пост 1"
     url: "/1"
-  - title: "Глава 2"
+  - title: "Пост 2"
     url: "/2"
-  - title: "Глава 3"
+  - title: "Пост 3"
     url: "/3"
-  - title: "Глава 4"
+  - title: "Пост 4"
     url: "/4"
-  - title: "Глава 5"
+  - title: "Пост 5"
     url: "/5"
 
 main_buttons:
   - title: "📋 Баг-трекер"
     url: "/bugtracker"
     description: "Отслеживание проблем и багов"
-  - title: "📚 Глава 1"
+  - title: "📚 Пост 1"
     url: "/1"
     description: "Введение в тему"
-  - title: "📚 Глава 2"
+  - title: "📚 Пост 2"
     url: "/2"
     description: "Основные понятия"
-  - title: "📚 Глава 3"
+  - title: "📚 Пост 3"
     url: "/3"
     description: "Методы проверки"
-  - title: "📚 Глава 4"
+  - title: "📚 Пост 4"
     url: "/4"
     description: "Практические примеры"
-  - title: "📚 Глава 5"
+  - title: "📚 Пост 5"
     url: "/5"
     description: "Заключение и рекомендации"
 
