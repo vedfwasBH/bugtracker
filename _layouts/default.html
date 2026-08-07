@@ -4,277 +4,280 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
     <title>{{ page.title }} | {{ site.title }}</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --paper: #fbfaf7;
-            --ink:   #1b1a17;
-            --muted: #7d7a70;
-            --line:  #e5e2d8;
-            --chip:  #f2f0e8;
-            --serif: 'Spectral', Georgia, 'Times New Roman', serif;
-            --sans:  'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-            --mono:  'IBM Plex Mono', 'Courier New', monospace;
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --paper: #171613;
-                --ink:   #e8e5dc;
-                --muted: #8b887a;
-                --line:  #2b2a24;
-                --chip:  #1f1e19;
-            }
-        }
-
-        * { box-sizing: border-box; }
 
         body {
-            margin: 0;
-            background: var(--paper);
-            color: var(--ink);
-            font-family: var(--sans);
-            font-size: 16px;
-            border-top: 2px solid var(--ink);
-            -webkit-font-smoothing: antialiased;
+            font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0d0d0d;
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        ::selection { background: var(--ink); color: var(--paper); }
-
-        a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
-
-        .container { max-width: 68rem; margin: 0 auto; padding: 0 24px; }
-
-        /* Тонкая линия прогресса чтения */
-        .progress {
-            position: fixed; top: 0; left: 0;
-            width: 0; height: 2px;
-            background: var(--ink);
-            z-index: 99;
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
         }
 
-        /* Шапка */
-        .site-header { padding-top: 2.4rem; }
-        .header-inner {
-            display: flex; flex-wrap: wrap;
-            align-items: baseline; justify-content: space-between;
-            gap: .5rem 1.5rem;
-        }
-        .site-title {
-            font-family: var(--serif);
-            font-weight: 600;
-            font-size: 1.4rem;
-            letter-spacing: .01em;
-            color: var(--ink);
-            text-decoration: none;
-        }
-        .site-date {
-            font-family: var(--mono);
-            font-size: .68rem;
-            letter-spacing: .16em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        /* Навигация между линейками */
+        /* ===== NAVBAR ===== */
         .navbar {
-            margin-top: 1.2rem;
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
+            background: #141414;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #2a2a2a;
+            margin-bottom: 2rem;
         }
-        .nav-inner {
-            display: flex; flex-wrap: wrap;
-            gap: .3rem 1.9rem;
-            padding-top: .75rem; padding-bottom: .75rem;
+
+        .navbar .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            padding: 0 24px;
         }
+
         .navbar a {
-            font-family: var(--mono);
-            font-size: .68rem;
-            letter-spacing: .16em;
-            text-transform: uppercase;
-            color: var(--muted);
+            color: #888;
             text-decoration: none;
-            padding: .15rem 0;
-            background-image: linear-gradient(currentColor, currentColor);
-            background-repeat: no-repeat;
-            background-position: 0 100%;
-            background-size: 0 1px;
-            transition: background-size .3s ease, color .2s ease;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
         }
-        .navbar a:hover { color: var(--ink); background-size: 100% 1px; }
-        .navbar a.active { color: var(--ink); background-size: 100% 2px; }
 
-        /* Контент */
-        .page {
-            max-width: 44rem;
-            padding-top: 3rem;
+        .navbar a:hover {
+            color: #fff;
+            background: #1f1f1f;
+        }
+
+        .navbar a.active {
+            color: #fff;
+            background: #1f1f1f;
+        }
+
+        /* ===== CONTENT ===== */
+        .content {
+            flex: 1;
             padding-bottom: 2rem;
-            animation: rise .5s ease both;
         }
-        @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
-        .page h1, .page h2, .page h3, .page h4 {
-            font-family: var(--serif);
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
             font-weight: 600;
-            line-height: 1.2;
-            letter-spacing: -.01em;
-            margin: 2rem 0 .75rem;
+            letter-spacing: -0.01em;
+            color: #f0f0f0;
+            margin: 1.5rem 0 0.75rem 0;
         }
-        .page h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin-top: .5rem; }
-        .page h2 { font-size: 1.5rem; }
-        .page h3 { font-size: 1.2rem; }
-        .page p  { line-height: 1.75; margin: 0 0 1.1rem; }
-        .page a  {
-            color: var(--ink);
+
+        h1 { font-size: 2.2rem; }
+        h2 { font-size: 1.6rem; border-bottom: 1px solid #222; padding-bottom: 0.4rem; }
+        h3 { font-size: 1.25rem; }
+
+        p {
+            margin: 0 0 1rem 0;
+            color: #c8c8c8;
+        }
+
+        a {
+            color: #8ab4f8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #b8d4ff;
             text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-decoration-color: var(--line);
-            text-underline-offset: 4px;
-            transition: text-decoration-color .2s ease;
         }
-        .page a:hover { text-decoration-color: var(--ink); }
-        .page blockquote {
-            margin: 1.5rem 0;
-            padding: .2rem 0 .2rem 1.25rem;
-            border-left: 2px solid var(--ink);
-            font-family: var(--serif);
-            font-style: italic;
-            font-size: 1.05rem;
-            color: var(--muted);
+
+        ul, ol {
+            margin: 0 0 1rem 1.5rem;
+            color: #c8c8c8;
         }
-        .page ul, .page ol { padding-left: 1.3rem; line-height: 1.75; }
-        .page li::marker { color: var(--muted); }
-        .page hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
-        .page img { max-width: 100%; height: auto; }
-        .page code {
-            font-family: var(--mono);
-            font-size: .85em;
-            background: var(--chip);
-            padding: .1em .35em;
+
+        li {
+            margin-bottom: 0.3rem;
         }
-        .page pre {
-            background: var(--chip);
-            border: 1px solid var(--line);
+
+        /* ===== CODE & PRE ===== */
+        code {
+            background: #1a1a1a;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #e6c384;
+            border: 1px solid #2a2a2a;
+        }
+
+        pre {
+            background: #111;
             padding: 1rem;
-            overflow: auto;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #252525;
+            margin: 1rem 0;
         }
-        .page pre code { background: none; padding: 0; }
-        .page table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .95rem; }
-        .page th {
-            font-family: var(--mono);
-            font-size: .65rem;
-            letter-spacing: .14em;
-            text-transform: uppercase;
-            color: var(--muted);
+
+        pre code {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #d4d4d4;
+        }
+
+        /* ===== TABLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #2a2a2a;
             text-align: left;
         }
-        .page th, .page td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
 
-        /* Карточки-ссылки: единая сетка на волосяных линиях */
+        th {
+            background: #1a1a1a;
+            color: #f0f0f0;
+            font-weight: 600;
+        }
+
+        td {
+            color: #c8c8c8;
+        }
+
+        /* ===== BUTTON GRID (как в оригинале) ===== */
         .buttons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 1px;
-            background: var(--line);
-            border: 1px solid var(--line);
-            margin: 2.5rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin: 2rem 0;
         }
+
         .button-card {
-            position: relative;
-            display: block;
-            background: var(--paper);
-            padding: 1.6rem 1.4rem 1.8rem;
+            background: #161616;
+            padding: 1.5rem 1.25rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.15s ease, background 0.2s, box-shadow 0.2s;
             text-decoration: none;
-            color: var(--ink);
-            transition: background .25s ease;
+            color: #e0e0e0;
+            border: 1px solid #262626;
         }
-        .button-card:hover { background: var(--chip); }
-        .button-card::after {
-            content: "→";
-            position: absolute;
-            top: 1.1rem; right: 1.2rem;
-            font-family: var(--mono);
-            font-size: .8rem;
-            color: var(--muted);
-            opacity: 0;
-            transform: translateX(-6px);
-            transition: opacity .25s ease, transform .25s ease, color .2s ease;
-        }
-        .button-card:hover::after { opacity: 1; transform: translateX(0); color: var(--ink); }
-        .button-card h3 { margin: 0 0 .5rem; font-size: 1.2rem; }
-        .button-card p  { margin: 0; font-size: .85rem; line-height: 1.6; color: var(--muted); }
 
-        /* Подвал */
-        footer { border-top: 1px solid var(--line); margin-top: 4rem; padding: 1.4rem 0; }
-        footer .footer-inner {
-            display: flex; flex-wrap: wrap;
-            justify-content: space-between;
-            gap: .5rem 1.5rem;
-            font-family: var(--mono);
-            font-size: .68rem;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--muted);
+        .button-card:hover {
+            transform: translateY(-3px);
+            background: #1c1c1c;
+            border-color: #3a3a3a;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
         }
-        footer p { margin: 0; }
 
-        @media (prefers-reduced-motion: reduce) {
-            * { animation: none !important; transition: none !important; }
+        .button-card h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #f0f0f0;
+        }
+
+        .button-card p {
+            margin: 0;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* ===== BLOCKQUOTE ===== */
+        blockquote {
+            border-left: 3px solid #333;
+            margin: 1rem 0;
+            padding: 0.5rem 1rem;
+            background: #141414;
+            color: #aaa;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* ===== HR ===== */
+        hr {
+            border: none;
+            height: 1px;
+            background: #222;
+            margin: 2rem 0;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 2rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid #1a1a1a;
+            text-align: center;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.3rem; }
+            .navbar .container {
+                gap: 0.1rem;
+            }
+            .navbar a {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.7rem;
+            }
+            .button-card {
+                padding: 1rem;
+            }
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="progress" aria-hidden="true"></div>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-            <span class="site-date">{{ site.time | date: '%d.%m.%Y' }}</span>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Главная</a>
+            <a href="{{ '/bugtracker' | relative_url }}" {% if page.url contains 'bugtracker' %}class="active"{% endif %}>Баг-трекер</a>
+            <a href="{{ '/1' | relative_url }}" {% if page.url contains '/1' %}class="active"{% endif %}>Глава 1</a>
+            <a href="{{ '/2' | relative_url }}" {% if page.url contains '/2' %}class="active"{% endif %}>Глава 2</a>
+            <a href="{{ '/3' | relative_url }}" {% if page.url contains '/3' %}class="active"{% endif %}>Глава 3</a>
+            <a href="{{ '/4' | relative_url }}" {% if page.url contains '/4' %}class="active"{% endif %}>Глава 4</a>
+            <a href="{{ '/5' | relative_url }}" {% if page.url contains '/5' %}class="active"{% endif %}>Глава 5</a>
         </div>
+    </nav>
 
-        <nav class="navbar" aria-label="Основная навигация">
-            <div class="container nav-inner">
-                <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>Главная</a>
-                <a href="{{ '/bugtracker' | relative_url }}" {% if page.url contains 'bugtracker' %}class="active"{% endif %}>Баг-трекер</a>
-                <a href="{{ '/1' | relative_url }}" {% if page.url contains '/1' %}class="active"{% endif %}>Глава I</a>
-                <a href="{{ '/2' | relative_url }}" {% if page.url contains '/2' %}class="active"{% endif %}>Глава II</a>
-                <a href="{{ '/3' | relative_url }}" {% if page.url contains '/3' %}class="active"{% endif %}>Глава III</a>
-                <a href="{{ '/4' | relative_url }}" {% if page.url contains '/4' %}class="active"{% endif %}>Глава IV</a>
-                <a href="{{ '/5' | relative_url }}" {% if page.url contains '/5' %}class="active"{% endif %}>Глава V</a>
-            </div>
-        </nav>
-    </header>
-
-    <main class="container page">
-        {{ content }}
+    <!-- ===== CONTENT ===== -->
+    <main class="content">
+        <div class="container">
+            {{ content }}
+        </div>
     </main>
 
+    <!-- ===== FOOTER ===== -->
     <footer>
-        <div class="container footer-inner">
-            <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. Все права защищены.</p>
-            <p>{{ page.title }}</p>
+        <div class="container">
+            <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. Все права НЕ защищены.</p>
         </div>
     </footer>
 
-    <script>
-        (function () {
-            var bar = document.querySelector('.progress');
-            var doc = document.documentElement;
-            function update() {
-                var max = doc.scrollHeight - doc.clientHeight;
-                bar.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
-            }
-            window.addEventListener('scroll', update, { passive: true });
-            window.addEventListener('resize', update);
-            update();
-        })();
-    </script>
 </body>
 </html>
