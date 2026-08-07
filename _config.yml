@@ -1,6 +1,81 @@
-remote_theme: jekyll/minima
-plugins:
-  - jekyll-remote-theme
+title: "Nobody"
+description: "Nobody"
+baseurl: "" 
+url: "https://vedfwasbh.github.io/" 
 
-minima:
-  skin: dark
+theme: jekyll-theme-cayman 
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-readme-index
+
+relative_links:
+  enabled: true
+  collections: true
+
+readme_index:
+  enabled: true
+  remove_originals: true
+
+header_pages:
+  - index.md
+  - bugtracker.md
+  - 1.md
+  - 2.md
+  - 3.md
+  - 4.md
+  - 5.md
+
+navigation:
+  - title: "Главная"
+    url: "/"
+  - title: "Баг-трекер"
+    url: "/bugtracker"
+  - title: "Глава 1"
+    url: "/1"
+  - title: "Глава 2"
+    url: "/2"
+  - title: "Глава 3"
+    url: "/3"
+  - title: "Глава 4"
+    url: "/4"
+  - title: "Глава 5"
+    url: "/5"
+
+main_buttons:
+  - title: "📋 Баг-трекер"
+    url: "/bugtracker"
+    description: "Отслеживание проблем и багов"
+  - title: "📚 Глава 1"
+    url: "/1"
+    description: "Введение в тему"
+  - title: "📚 Глава 2"
+    url: "/2"
+    description: "Основные понятия"
+  - title: "📚 Глава 3"
+    url: "/3"
+    description: "Методы проверки"
+  - title: "📚 Глава 4"
+    url: "/4"
+    description: "Практические примеры"
+  - title: "📚 Глава 5"
+    url: "/5"
+    description: "Заключение и рекомендации"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  footnote_nr: 1
+  entity_output: as_char
+  toc_levels: 1..6
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+  enable_coderay: false
+
+exclude:
+  - README.md
+  - LICENSE
+  - .gitignore
+  - Gemfile
+  - Gemfile.lock
